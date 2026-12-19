@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "FixLoop",
+    "slug": "fixloop",
+    "version": "1.0.0",
+    "scheme": "fixloop",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "plugins": ["expo-router"]
+  }
+}

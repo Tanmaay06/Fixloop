@@ -1,0 +1,32 @@
+{
+  "appName": "FixLoop",
+  "tagline": "Fast, accountable hostel & campus maintenance",
+  "common": {
+    "signOut": "Sign out",
+    "language": "Language",
+    "english": "English",
+    "hindi": "हिंदी",
+    "loading": "Loading..."
+  },
+  "auth": {
+    "title": "Sign in to FixLoop",
+    "orgSlugLabel": "Campus / Hostel Code",
+    "residentTab": "Resident (OTP)",
+    "staffTab": "Staff (Email)",
+    "phoneLabel": "Phone Number",
+    "otpLabel": "6-digit OTP",
+    "requestOtp": "Send OTP",
+    "verifyOtp": "Verify & Sign In",
+    "emailLabel": "Work Email",
+    "passwordLabel": "Password",
+    "signIn": "Sign In"
+  },
+  "roles": {
+    "residentTitle": "Resident Home",
+    "residentSubtitle": "Report issues and track repairs in your hostel.",
+    "technicianTitle": "Technician Queue",
+    "technicianSubtitle": "View assigned work orders, capture evidence, and log costs.",
+    "managerTitle": "Manager Console",
+    "managerSubtitle": "Triage complaints, review Pulse alerts, and schedule preventive work."
+  }
+}

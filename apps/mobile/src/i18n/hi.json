@@ -1,0 +1,32 @@
+{
+  "appName": "FixLoop",
+  "tagline": "तेज़ और जवाबदेह हॉस्टल व कैंपस रखरखाव",
+  "common": {
+    "signOut": "लॉग आउट",
+    "language": "भाषा",
+    "english": "English",
+    "hindi": "हिंदी",
+    "loading": "लोड हो रहा है..."
+  },
+  "auth": {
+    "title": "FixLoop में साइन इन करें",
+    "orgSlugLabel": "कैंपस / हॉस्टल कोड",
+    "residentTab": "निवासी (OTP)",
+    "staffTab": "स्टाफ (ईमेल)",
+    "phoneLabel": "मोबाइल नंबर",
+    "otpLabel": "6 अंकों का OTP",
+    "requestOtp": "OTP भेजें",
+    "verifyOtp": "सत्यापित करें और साइन इन करें",
+    "emailLabel": "कार्य ईमेल",
+    "passwordLabel": "पासवर्ड",
+    "signIn": "साइन इन करें"
+  },
+  "roles": {
+    "residentTitle": "निवासी होम",
+    "residentSubtitle": "अपने हॉस्टल में समस्या दर्ज करें और मरम्मत ट्रैक करें।",
+    "technicianTitle": "टेक्नीशियन कार्य सूची",
+    "technicianSubtitle": "सौंपे गए कार्य देखें, फ़ोटो प्रमाण जोड़ें और लागत दर्ज करें।",
+    "managerTitle": "मैनेजर कंसोल",
+    "managerSubtitle": "शिकायतें संभालें, Pulse अलर्ट देखें और निवारक कार्य तय करें।"
+  }
+}
