@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main, phase-0]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-typecheck-test:
+    runs-on: ubuntu-latest
+
+    services:
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.6.5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Start Postgres (Docker Compose image with PostGIS + ltree + pgvector)
+        run: |
+          docker compose up -d --wait postgres
+          docker compose exec -T postgres pg_isready -h 127.0.0.1 -U fixloop -d fixloop
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Format check & Lint
+        run: pnpm format:check && pnpm lint
+
+      - name: Typecheck & Build
+        run: pnpm typecheck && pnpm build
+
+      - name: Run database migrations as owner role
+        env:
+          DATABASE_ADMIN_URL: postgresql://fixloop:fixloop_dev@localhost:5432/fixloop
+        run: pnpm db:migrate
+
+      - name: Run tests (including live RLS tests as non-superuser NOBYPASSRLS role)
+        env:
+          DATABASE_URL: postgresql://fixloop_app:fixloop_app_dev@localhost:5432/fixloop
+          DATABASE_ADMIN_URL: postgresql://fixloop:fixloop_dev@localhost:5432/fixloop
+          REQUIRE_DB_TESTS: 'true'
+          REDIS_URL: redis://localhost:6379
+          JWT_SECRET: ci-test-jwt-secret-at-least-32-chars
+          OTP_PEPPER: ci-test-otp-pepper
+        run: pnpm test
